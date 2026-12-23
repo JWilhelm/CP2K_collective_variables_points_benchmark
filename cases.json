@@ -1,0 +1,5005 @@
+{
+ "start_coordinates_angstrom": [
+  [
+   9.105,
+   9.552,
+   4.335
+  ],
+  [
+   9.704,
+   4.931,
+   7.841
+  ],
+  [
+   4.181,
+   9.497,
+   5.816
+  ],
+  [
+   7.34,
+   9.669,
+   9.534
+  ],
+  [
+   6.963,
+   7.589,
+   6.658
+  ],
+  [
+   5.385,
+   6.442,
+   9.984
+  ],
+  [
+   5.41,
+   4.162,
+   4.501
+  ],
+  [
+   9.608,
+   5.86,
+   4.133
+  ],
+  [
+   9.838,
+   8.818,
+   7.392
+  ],
+  [
+   6.584,
+   4.083,
+   8.044
+  ],
+  [
+   4.036,
+   6.095,
+   6.656
+  ],
+  [
+   4.103,
+   9.397,
+   9.952
+  ]
+ ],
+ "cases": [
+  {
+   "name": "DISTANCE__atoms",
+   "type": "DISTANCE",
+   "config": "atoms",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE\n        ATOMS 1 2\n      &END DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 11.019627778514234,
+   "restraint_target": 11.519627778514234,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE__atoms_other_numbers",
+   "type": "DISTANCE",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE\n        ATOMS 5 9\n      &END DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 6.0691760852374,
+   "restraint_target": 6.5691760852374,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE__geo_in_order",
+   "type": "DISTANCE",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE\n        ATOMS 1 2\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n      &END DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 9.235501814399255,
+   "restraint_target": 9.735501814399255,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE__fix_in_order",
+   "type": "DISTANCE",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE\n        ATOMS 1 2\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n      &END DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 8.892051650402507,
+   "restraint_target": 9.392051650402507,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE__geo_reordered",
+   "type": "DISTANCE",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE\n        ATOMS 2 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 9.235501814399255,
+   "restraint_target": 9.735501814399255,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE__fix_reordered",
+   "type": "DISTANCE",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE\n        ATOMS 2 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 8.892051650402507,
+   "restraint_target": 9.392051650402507,
+   "md_steps": 6
+  },
+  {
+   "name": "ANGLE__atoms",
+   "type": "ANGLE",
+   "config": "atoms",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 3
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &ANGLE\n        ATOMS 1 2 3\n      &END ANGLE\n    &END COLVAR\n",
+   "reference_value_at_start": 0.7589224096651277,
+   "restraint_target": 1.2589224096651277,
+   "md_steps": 6
+  },
+  {
+   "name": "ANGLE__atoms_other_numbers",
+   "type": "ANGLE",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &ANGLE\n        ATOMS 5 9 2\n      &END ANGLE\n    &END COLVAR\n",
+   "reference_value_at_start": 1.1762981221654327,
+   "restraint_target": 1.6762981221654327,
+   "md_steps": 6
+  },
+  {
+   "name": "ANGLE__geo_in_order",
+   "type": "ANGLE",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &ANGLE\n        ATOMS 1 2 3\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n      &END ANGLE\n    &END COLVAR\n",
+   "reference_value_at_start": 0.34281608952080245,
+   "restraint_target": 0.8428160895208024,
+   "md_steps": 6
+  },
+  {
+   "name": "ANGLE__fix_in_order",
+   "type": "ANGLE",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &ANGLE\n        ATOMS 1 2 3\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n      &END ANGLE\n    &END COLVAR\n",
+   "reference_value_at_start": 0.2437549511724737,
+   "restraint_target": 0.7437549511724737,
+   "md_steps": 6
+  },
+  {
+   "name": "ANGLE__geo_reordered",
+   "type": "ANGLE",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &ANGLE\n        ATOMS 3 2 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END ANGLE\n    &END COLVAR\n",
+   "reference_value_at_start": 0.34281608952080245,
+   "restraint_target": 0.8428160895208024,
+   "md_steps": 6
+  },
+  {
+   "name": "ANGLE__fix_reordered",
+   "type": "ANGLE",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &ANGLE\n        ATOMS 3 2 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END ANGLE\n    &END COLVAR\n",
+   "reference_value_at_start": 0.2437549511724737,
+   "restraint_target": 0.7437549511724737,
+   "md_steps": 6
+  },
+  {
+   "name": "TORSION__atoms",
+   "type": "TORSION",
+   "config": "atoms",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 3
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &TORSION\n        ATOMS 1 2 3 4\n      &END TORSION\n    &END COLVAR\n",
+   "reference_value_at_start": -1.5973233854403115,
+   "restraint_target": -1.0973233854403115,
+   "md_steps": 6
+  },
+  {
+   "name": "TORSION__atoms_other_numbers",
+   "type": "TORSION",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &TORSION\n        ATOMS 5 9 2 11\n      &END TORSION\n    &END COLVAR\n",
+   "reference_value_at_start": -0.11706499229568101,
+   "restraint_target": 0.382935007704319,
+   "md_steps": 6
+  },
+  {
+   "name": "TORSION__geo_in_order",
+   "type": "TORSION",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &TORSION\n        ATOMS 1 2 3 4\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n      &END TORSION\n    &END COLVAR\n",
+   "reference_value_at_start": -3.12722867040533,
+   "restraint_target": -2.62722867040533,
+   "md_steps": 6
+  },
+  {
+   "name": "TORSION__fix_in_order",
+   "type": "TORSION",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &TORSION\n        ATOMS 1 2 3 4\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n      &END TORSION\n    &END COLVAR\n",
+   "reference_value_at_start": 1.0757377032138866,
+   "restraint_target": 1.5757377032138866,
+   "md_steps": 6
+  },
+  {
+   "name": "TORSION__geo_reordered",
+   "type": "TORSION",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &TORSION\n        ATOMS 4 3 2 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END TORSION\n    &END COLVAR\n",
+   "reference_value_at_start": -3.12722867040533,
+   "restraint_target": -2.62722867040533,
+   "md_steps": 6
+  },
+  {
+   "name": "TORSION__fix_reordered",
+   "type": "TORSION",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &TORSION\n        ATOMS 4 3 2 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END TORSION\n    &END COLVAR\n",
+   "reference_value_at_start": 1.0757377032138866,
+   "restraint_target": 1.5757377032138866,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION__atoms",
+   "type": "COORDINATION",
+   "config": "atoms",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 3
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     },
+     {
+      "type": "atom",
+      "atom": 5
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 1 2\n        ATOMS_TO 3 4 5\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.7824344869692584,
+   "restraint_target": 1.2824344869692585,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION__atoms_other_numbers",
+   "type": "COORDINATION",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 7
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 5 9\n        ATOMS_TO 2 11 7\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 1.132587853433998,
+   "restraint_target": 1.632587853433998,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION__geo_in_order",
+   "type": "COORDINATION",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 1 2\n        ATOMS_TO 3 4 5\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 1.8272781796793574,
+   "restraint_target": 2.3272781796793574,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION__fix_in_order",
+   "type": "COORDINATION",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 1 2\n        ATOMS_TO 3 4 5\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 2.134254714665108,
+   "restraint_target": 2.634254714665108,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION__geo_reordered",
+   "type": "COORDINATION",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 5 4\n        ATOMS_TO 3 2 1\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 1.8272781796793574,
+   "restraint_target": 2.3272781796793574,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION__fix_reordered",
+   "type": "COORDINATION",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 5 4\n        ATOMS_TO 3 2 1\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 2.134254714665108,
+   "restraint_target": 2.634254714665108,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION_CHAIN__atoms",
+   "type": "COORDINATION_CHAIN",
+   "config": "atoms",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 1
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 3
+     }
+    ],
+    "ATOMS_TO_B": [
+     {
+      "type": "atom",
+      "atom": 4
+     },
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 6
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 1\n        ATOMS_TO 2 3\n        ATOMS_TO_B 4 5 6\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        R0_B [angstrom] 4.0\n        NN_B 6\n        ND_B 12\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.27437461187211487,
+   "restraint_target": 0.7743746118721149,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION_CHAIN__atoms_other_numbers",
+   "type": "COORDINATION_CHAIN",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 5
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     }
+    ],
+    "ATOMS_TO_B": [
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 7
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 5\n        ATOMS_TO 9 2\n        ATOMS_TO_B 11 7 4\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        R0_B [angstrom] 4.0\n        NN_B 6\n        ND_B 12\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.8110531536026765,
+   "restraint_target": 1.3110531536026766,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION_CHAIN__geo_in_order",
+   "type": "COORDINATION_CHAIN",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOMS_TO_B": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 1\n        ATOMS_TO 2 3\n        ATOMS_TO_B 4 5 6\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        R0_B [angstrom] 4.0\n        NN_B 6\n        ND_B 12\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 2.43327069255626,
+   "restraint_target": 2.93327069255626,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION_CHAIN__fix_in_order",
+   "type": "COORDINATION_CHAIN",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOMS_TO_B": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 1\n        ATOMS_TO 2 3\n        ATOMS_TO_B 4 5 6\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        R0_B [angstrom] 4.0\n        NN_B 6\n        ND_B 12\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 2.49824380325964,
+   "restraint_target": 2.99824380325964,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION_CHAIN__geo_reordered",
+   "type": "COORDINATION_CHAIN",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOMS_TO_B": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 6\n        ATOMS_TO 5 4\n        ATOMS_TO_B 3 2 1\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        R0_B [angstrom] 4.0\n        NN_B 6\n        ND_B 12\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 2.43327069255626,
+   "restraint_target": 2.93327069255626,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION_CHAIN__fix_reordered",
+   "type": "COORDINATION_CHAIN",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOMS_TO_B": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 6\n        ATOMS_TO 5 4\n        ATOMS_TO_B 3 2 1\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        R0_B [angstrom] 4.0\n        NN_B 6\n        ND_B 12\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 2.49824380325964,
+   "restraint_target": 2.99824380325964,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_POINT_PLANE__atoms",
+   "type": "DISTANCE_POINT_PLANE",
+   "config": "atoms",
+   "roles": {
+    "ATOMS_PLANE": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 3
+     }
+    ],
+    "ATOM_POINT": [
+     {
+      "type": "atom",
+      "atom": 4
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_POINT_PLANE\n        ATOMS_PLANE 1 2 3\n        ATOM_POINT 4\n      &END DISTANCE_POINT_PLANE\n    &END COLVAR\n",
+   "reference_value_at_start": 6.883897881688845,
+   "restraint_target": 7.383897881688845,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_POINT_PLANE__atoms_other_numbers",
+   "type": "DISTANCE_POINT_PLANE",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS_PLANE": [
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     }
+    ],
+    "ATOM_POINT": [
+     {
+      "type": "atom",
+      "atom": 11
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_POINT_PLANE\n        ATOMS_PLANE 5 9 2\n        ATOM_POINT 11\n      &END DISTANCE_POINT_PLANE\n    &END COLVAR\n",
+   "reference_value_at_start": 1.2809270710021228,
+   "restraint_target": 1.7809270710021228,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_POINT_PLANE__geo_in_order",
+   "type": "DISTANCE_POINT_PLANE",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS_PLANE": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOM_POINT": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_POINT_PLANE\n        ATOMS_PLANE 1 2 3\n        ATOM_POINT 4\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n      &END DISTANCE_POINT_PLANE\n    &END COLVAR\n",
+   "reference_value_at_start": 0.06731226021953837,
+   "restraint_target": 0.5673122602195384,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_POINT_PLANE__fix_in_order",
+   "type": "DISTANCE_POINT_PLANE",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS_PLANE": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOM_POINT": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_POINT_PLANE\n        ATOMS_PLANE 1 2 3\n        ATOM_POINT 4\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n      &END DISTANCE_POINT_PLANE\n    &END COLVAR\n",
+   "reference_value_at_start": -4.123706094761504,
+   "restraint_target": -3.623706094761504,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_POINT_PLANE__geo_reordered",
+   "type": "DISTANCE_POINT_PLANE",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS_PLANE": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOM_POINT": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_POINT_PLANE\n        ATOMS_PLANE 4 3 2\n        ATOM_POINT 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END DISTANCE_POINT_PLANE\n    &END COLVAR\n",
+   "reference_value_at_start": 0.06731226021953837,
+   "restraint_target": 0.5673122602195384,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_POINT_PLANE__fix_reordered",
+   "type": "DISTANCE_POINT_PLANE",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS_PLANE": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOM_POINT": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_POINT_PLANE\n        ATOMS_PLANE 4 3 2\n        ATOM_POINT 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END DISTANCE_POINT_PLANE\n    &END COLVAR\n",
+   "reference_value_at_start": -4.123706094761504,
+   "restraint_target": -3.623706094761504,
+   "md_steps": 6
+  },
+  {
+   "name": "ANGLE_PLANE_PLANE__atoms",
+   "type": "ANGLE_PLANE_PLANE",
+   "config": "atoms",
+   "roles": {
+    "PLANE1": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 3
+     }
+    ],
+    "PLANE2": [
+     {
+      "type": "atom",
+      "atom": 4
+     },
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 6
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &ANGLE_PLANE_PLANE\n        &PLANE\n          DEF_TYPE ATOMS\n          ATOMS 1 2 3\n        &END PLANE\n        &PLANE\n          DEF_TYPE ATOMS\n          ATOMS 4 5 6\n        &END PLANE\n      &END ANGLE_PLANE_PLANE\n    &END COLVAR\n",
+   "reference_value_at_start": 1.4938609968934506,
+   "restraint_target": 1.9938609968934506,
+   "md_steps": 6
+  },
+  {
+   "name": "ANGLE_PLANE_PLANE__atoms_other_numbers",
+   "type": "ANGLE_PLANE_PLANE",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "PLANE1": [
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     }
+    ],
+    "PLANE2": [
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 7
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &ANGLE_PLANE_PLANE\n        &PLANE\n          DEF_TYPE ATOMS\n          ATOMS 5 9 2\n        &END PLANE\n        &PLANE\n          DEF_TYPE ATOMS\n          ATOMS 11 7 4\n        &END PLANE\n      &END ANGLE_PLANE_PLANE\n    &END COLVAR\n",
+   "reference_value_at_start": 2.1518553202734427,
+   "restraint_target": 2.6518553202734427,
+   "md_steps": 6
+  },
+  {
+   "name": "ANGLE_PLANE_PLANE__geo_in_order",
+   "type": "ANGLE_PLANE_PLANE",
+   "config": "geo_in_order",
+   "roles": {
+    "PLANE1": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "PLANE2": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &ANGLE_PLANE_PLANE\n        &PLANE\n          DEF_TYPE ATOMS\n          ATOMS 1 2 3\n        &END PLANE\n        &PLANE\n          DEF_TYPE ATOMS\n          ATOMS 4 5 6\n        &END PLANE\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n      &END ANGLE_PLANE_PLANE\n    &END COLVAR\n",
+   "reference_value_at_start": 2.6516229884146743,
+   "restraint_target": 3.1516229884146743,
+   "md_steps": 6
+  },
+  {
+   "name": "ANGLE_PLANE_PLANE__fix_in_order",
+   "type": "ANGLE_PLANE_PLANE",
+   "config": "fix_in_order",
+   "roles": {
+    "PLANE1": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "PLANE2": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &ANGLE_PLANE_PLANE\n        &PLANE\n          DEF_TYPE ATOMS\n          ATOMS 1 2 3\n        &END PLANE\n        &PLANE\n          DEF_TYPE ATOMS\n          ATOMS 4 5 6\n        &END PLANE\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n      &END ANGLE_PLANE_PLANE\n    &END COLVAR\n",
+   "reference_value_at_start": 0.8654020832374794,
+   "restraint_target": 1.3654020832374794,
+   "md_steps": 6
+  },
+  {
+   "name": "ANGLE_PLANE_PLANE__geo_reordered",
+   "type": "ANGLE_PLANE_PLANE",
+   "config": "geo_reordered",
+   "roles": {
+    "PLANE1": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "PLANE2": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &ANGLE_PLANE_PLANE\n        &PLANE\n          DEF_TYPE ATOMS\n          ATOMS 6 5 4\n        &END PLANE\n        &PLANE\n          DEF_TYPE ATOMS\n          ATOMS 3 2 1\n        &END PLANE\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END ANGLE_PLANE_PLANE\n    &END COLVAR\n",
+   "reference_value_at_start": 2.6516229884146743,
+   "restraint_target": 3.1516229884146743,
+   "md_steps": 6
+  },
+  {
+   "name": "ANGLE_PLANE_PLANE__fix_reordered",
+   "type": "ANGLE_PLANE_PLANE",
+   "config": "fix_reordered",
+   "roles": {
+    "PLANE1": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "PLANE2": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &ANGLE_PLANE_PLANE\n        &PLANE\n          DEF_TYPE ATOMS\n          ATOMS 6 5 4\n        &END PLANE\n        &PLANE\n          DEF_TYPE ATOMS\n          ATOMS 3 2 1\n        &END PLANE\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END ANGLE_PLANE_PLANE\n    &END COLVAR\n",
+   "reference_value_at_start": 0.8654020832374794,
+   "restraint_target": 1.3654020832374794,
+   "md_steps": 6
+  },
+  {
+   "name": "BOND_ROTATION__atoms",
+   "type": "BOND_ROTATION",
+   "config": "atoms",
+   "roles": {
+    "P1_BOND1": [
+     {
+      "type": "atom",
+      "atom": 1
+     }
+    ],
+    "P2_BOND1": [
+     {
+      "type": "atom",
+      "atom": 2
+     }
+    ],
+    "P1_BOND2": [
+     {
+      "type": "atom",
+      "atom": 3
+     }
+    ],
+    "P2_BOND2": [
+     {
+      "type": "atom",
+      "atom": 4
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &BOND_ROTATION\n        P1_BOND1 1\n        P2_BOND1 2\n        P1_BOND2 3\n        P2_BOND2 4\n      &END BOND_ROTATION\n    &END COLVAR\n",
+   "reference_value_at_start": 1.0512933372020539,
+   "restraint_target": 1.5512933372020539,
+   "md_steps": 6
+  },
+  {
+   "name": "BOND_ROTATION__atoms_other_numbers",
+   "type": "BOND_ROTATION",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "P1_BOND1": [
+     {
+      "type": "atom",
+      "atom": 5
+     }
+    ],
+    "P2_BOND1": [
+     {
+      "type": "atom",
+      "atom": 9
+     }
+    ],
+    "P1_BOND2": [
+     {
+      "type": "atom",
+      "atom": 2
+     }
+    ],
+    "P2_BOND2": [
+     {
+      "type": "atom",
+      "atom": 11
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &BOND_ROTATION\n        P1_BOND1 5\n        P2_BOND1 9\n        P1_BOND2 2\n        P2_BOND2 11\n      &END BOND_ROTATION\n    &END COLVAR\n",
+   "reference_value_at_start": 2.548976145126445,
+   "restraint_target": 3.048976145126445,
+   "md_steps": 6
+  },
+  {
+   "name": "BOND_ROTATION__geo_in_order",
+   "type": "BOND_ROTATION",
+   "config": "geo_in_order",
+   "roles": {
+    "P1_BOND1": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     }
+    ],
+    "P2_BOND1": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "P1_BOND2": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "P2_BOND2": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &BOND_ROTATION\n        P1_BOND1 1\n        P2_BOND1 2\n        P1_BOND2 3\n        P2_BOND2 4\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n      &END BOND_ROTATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.4574240707597702,
+   "restraint_target": 0.9574240707597702,
+   "md_steps": 6
+  },
+  {
+   "name": "BOND_ROTATION__fix_in_order",
+   "type": "BOND_ROTATION",
+   "config": "fix_in_order",
+   "roles": {
+    "P1_BOND1": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ],
+    "P2_BOND1": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "P1_BOND2": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "P2_BOND2": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &BOND_ROTATION\n        P1_BOND1 1\n        P2_BOND1 2\n        P1_BOND2 3\n        P2_BOND2 4\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n      &END BOND_ROTATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.9351273218793764,
+   "restraint_target": 1.4351273218793765,
+   "md_steps": 6
+  },
+  {
+   "name": "BOND_ROTATION__geo_reordered",
+   "type": "BOND_ROTATION",
+   "config": "geo_reordered",
+   "roles": {
+    "P1_BOND1": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     }
+    ],
+    "P2_BOND1": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "P1_BOND2": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "P2_BOND2": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &BOND_ROTATION\n        P1_BOND1 4\n        P2_BOND1 3\n        P1_BOND2 2\n        P2_BOND2 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END BOND_ROTATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.4574240707597702,
+   "restraint_target": 0.9574240707597702,
+   "md_steps": 6
+  },
+  {
+   "name": "BOND_ROTATION__fix_reordered",
+   "type": "BOND_ROTATION",
+   "config": "fix_reordered",
+   "roles": {
+    "P1_BOND1": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ],
+    "P2_BOND1": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "P1_BOND2": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "P2_BOND2": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &BOND_ROTATION\n        P1_BOND1 4\n        P2_BOND1 3\n        P1_BOND2 2\n        P2_BOND2 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END BOND_ROTATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.9351273218793764,
+   "restraint_target": 1.4351273218793765,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_FUNCTION__atoms",
+   "type": "DISTANCE_FUNCTION",
+   "config": "atoms",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 3
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_FUNCTION\n        ATOMS 1 2 3 4\n        COEFFICIENT -1.0\n      &END DISTANCE_FUNCTION\n    &END COLVAR\n",
+   "reference_value_at_start": 1.7942818866973038,
+   "restraint_target": 2.294281886697304,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_FUNCTION__atoms_other_numbers",
+   "type": "DISTANCE_FUNCTION",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_FUNCTION\n        ATOMS 5 9 2 11\n        COEFFICIENT -1.0\n      &END DISTANCE_FUNCTION\n    &END COLVAR\n",
+   "reference_value_at_start": -5.092267798269228,
+   "restraint_target": -4.592267798269228,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_FUNCTION__geo_in_order",
+   "type": "DISTANCE_FUNCTION",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_FUNCTION\n        ATOMS 1 2 3 4\n        COEFFICIENT -1.0\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n      &END DISTANCE_FUNCTION\n    &END COLVAR\n",
+   "reference_value_at_start": 2.7038667905069547,
+   "restraint_target": 3.2038667905069547,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_FUNCTION__fix_in_order",
+   "type": "DISTANCE_FUNCTION",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_FUNCTION\n        ATOMS 1 2 3 4\n        COEFFICIENT -1.0\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n      &END DISTANCE_FUNCTION\n    &END COLVAR\n",
+   "reference_value_at_start": 2.360416626510207,
+   "restraint_target": 2.860416626510207,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_FUNCTION__geo_reordered",
+   "type": "DISTANCE_FUNCTION",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_FUNCTION\n        ATOMS 4 3 2 1\n        COEFFICIENT -1.0\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END DISTANCE_FUNCTION\n    &END COLVAR\n",
+   "reference_value_at_start": 2.7038667905069547,
+   "restraint_target": 3.2038667905069547,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_FUNCTION__fix_reordered",
+   "type": "DISTANCE_FUNCTION",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_FUNCTION\n        ATOMS 4 3 2 1\n        COEFFICIENT -1.0\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END DISTANCE_FUNCTION\n    &END COLVAR\n",
+   "reference_value_at_start": 2.360416626510207,
+   "restraint_target": 2.860416626510207,
+   "md_steps": 6
+  },
+  {
+   "name": "QPARM__atoms",
+   "type": "QPARM",
+   "config": "atoms",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 3
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     },
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 6
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &QPARM\n        ATOMS_FROM 1 2\n        ATOMS_TO 3 4 5 6\n        RCUT [angstrom] 7.0\n        RSTART [angstrom] 4.0\n        L 4\n      &END QPARM\n    &END COLVAR\n",
+   "reference_value_at_start": 0.351626515423757,
+   "restraint_target": 0.851626515423757,
+   "md_steps": 6
+  },
+  {
+   "name": "QPARM__atoms_other_numbers",
+   "type": "QPARM",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 7
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &QPARM\n        ATOMS_FROM 5 9\n        ATOMS_TO 2 11 7 4\n        RCUT [angstrom] 7.0\n        RSTART [angstrom] 4.0\n        L 4\n      &END QPARM\n    &END COLVAR\n",
+   "reference_value_at_start": 0.6754408935282796,
+   "restraint_target": 1.1754408935282796,
+   "md_steps": 6
+  },
+  {
+   "name": "QPARM__geo_in_order",
+   "type": "QPARM",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &QPARM\n        ATOMS_FROM 1 2\n        ATOMS_TO 3 4 5 6\n        RCUT [angstrom] 7.0\n        RSTART [angstrom] 4.0\n        L 4\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n      &END QPARM\n    &END COLVAR\n",
+   "reference_value_at_start": 0.6534135353497215,
+   "restraint_target": 1.1534135353497215,
+   "md_steps": 6
+  },
+  {
+   "name": "QPARM__fix_in_order",
+   "type": "QPARM",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &QPARM\n        ATOMS_FROM 1 2\n        ATOMS_TO 3 4 5 6\n        RCUT [angstrom] 7.0\n        RSTART [angstrom] 4.0\n        L 4\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n      &END QPARM\n    &END COLVAR\n",
+   "reference_value_at_start": 0.49646846793315547,
+   "restraint_target": 0.9964684679331555,
+   "md_steps": 6
+  },
+  {
+   "name": "QPARM__geo_reordered",
+   "type": "QPARM",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &QPARM\n        ATOMS_FROM 6 5\n        ATOMS_TO 4 3 2 1\n        RCUT [angstrom] 7.0\n        RSTART [angstrom] 4.0\n        L 4\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END QPARM\n    &END COLVAR\n",
+   "reference_value_at_start": 0.6534135353497215,
+   "restraint_target": 1.1534135353497215,
+   "md_steps": 6
+  },
+  {
+   "name": "QPARM__fix_reordered",
+   "type": "QPARM",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &QPARM\n        ATOMS_FROM 6 5\n        ATOMS_TO 4 3 2 1\n        RCUT [angstrom] 7.0\n        RSTART [angstrom] 4.0\n        L 4\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END QPARM\n    &END COLVAR\n",
+   "reference_value_at_start": 0.49646846793315547,
+   "restraint_target": 0.9964684679331555,
+   "md_steps": 6
+  },
+  {
+   "name": "POPULATION__atoms",
+   "type": "POPULATION",
+   "config": "atoms",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 3
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     },
+     {
+      "type": "atom",
+      "atom": 5
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &POPULATION\n        ATOMS_FROM 1 2\n        ATOMS_TO 3 4 5\n        R0 7.5\n        NN 6\n        ND 12\n        N0 2\n        SIGMA 0.8\n      &END POPULATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.306906868035343,
+   "restraint_target": 0.8069068680353431,
+   "md_steps": 6
+  },
+  {
+   "name": "POPULATION__atoms_other_numbers",
+   "type": "POPULATION",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 7
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &POPULATION\n        ATOMS_FROM 5 9\n        ATOMS_TO 2 11 7\n        R0 7.5\n        NN 6\n        ND 12\n        N0 2\n        SIGMA 0.8\n      &END POPULATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.5528197815988467,
+   "restraint_target": 1.0528197815988467,
+   "md_steps": 6
+  },
+  {
+   "name": "POPULATION__geo_in_order",
+   "type": "POPULATION",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &POPULATION\n        ATOMS_FROM 1 2\n        ATOMS_TO 3 4 5\n        R0 7.5\n        NN 6\n        ND 12\n        N0 2\n        SIGMA 0.8\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n      &END POPULATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.8575014682822377,
+   "restraint_target": 1.3575014682822377,
+   "md_steps": 6
+  },
+  {
+   "name": "POPULATION__fix_in_order",
+   "type": "POPULATION",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &POPULATION\n        ATOMS_FROM 1 2\n        ATOMS_TO 3 4 5\n        R0 7.5\n        NN 6\n        ND 12\n        N0 2\n        SIGMA 0.8\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n      &END POPULATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.6662589001814038,
+   "restraint_target": 1.1662589001814037,
+   "md_steps": 6
+  },
+  {
+   "name": "POPULATION__geo_reordered",
+   "type": "POPULATION",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &POPULATION\n        ATOMS_FROM 5 4\n        ATOMS_TO 3 2 1\n        R0 7.5\n        NN 6\n        ND 12\n        N0 2\n        SIGMA 0.8\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END POPULATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.8575014682822377,
+   "restraint_target": 1.3575014682822377,
+   "md_steps": 6
+  },
+  {
+   "name": "POPULATION__fix_reordered",
+   "type": "POPULATION",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &POPULATION\n        ATOMS_FROM 5 4\n        ATOMS_TO 3 2 1\n        R0 7.5\n        NN 6\n        ND 12\n        N0 2\n        SIGMA 0.8\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END POPULATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.6662589001814038,
+   "restraint_target": 1.1662589001814037,
+   "md_steps": 6
+  },
+  {
+   "name": "GYRATION_RADIUS__atoms",
+   "type": "GYRATION_RADIUS",
+   "config": "atoms",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 3
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &GYRATION_RADIUS\n        ATOMS 1 2 3 4\n      &END GYRATION_RADIUS\n    &END COLVAR\n",
+   "reference_value_at_start": 6.694430557727469,
+   "restraint_target": 7.194430557727469,
+   "md_steps": 6
+  },
+  {
+   "name": "GYRATION_RADIUS__atoms_other_numbers",
+   "type": "GYRATION_RADIUS",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &GYRATION_RADIUS\n        ATOMS 5 9 2 11\n      &END GYRATION_RADIUS\n    &END COLVAR\n",
+   "reference_value_at_start": 5.395018967508315,
+   "restraint_target": 5.895018967508315,
+   "md_steps": 6
+  },
+  {
+   "name": "GYRATION_RADIUS__geo_in_order",
+   "type": "GYRATION_RADIUS",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &GYRATION_RADIUS\n        ATOMS 1 2 3 4\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n      &END GYRATION_RADIUS\n    &END COLVAR\n",
+   "reference_value_at_start": 4.6440966046160455,
+   "restraint_target": 5.1440966046160455,
+   "md_steps": 6
+  },
+  {
+   "name": "GYRATION_RADIUS__fix_in_order",
+   "type": "GYRATION_RADIUS",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &GYRATION_RADIUS\n        ATOMS 1 2 3 4\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n      &END GYRATION_RADIUS\n    &END COLVAR\n",
+   "reference_value_at_start": 4.509262943793539,
+   "restraint_target": 5.009262943793539,
+   "md_steps": 6
+  },
+  {
+   "name": "GYRATION_RADIUS__geo_reordered",
+   "type": "GYRATION_RADIUS",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &GYRATION_RADIUS\n        ATOMS 4 3 2 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END GYRATION_RADIUS\n    &END COLVAR\n",
+   "reference_value_at_start": 4.6440966046160455,
+   "restraint_target": 5.1440966046160455,
+   "md_steps": 6
+  },
+  {
+   "name": "GYRATION_RADIUS__fix_reordered",
+   "type": "GYRATION_RADIUS",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &GYRATION_RADIUS\n        ATOMS 4 3 2 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END GYRATION_RADIUS\n    &END COLVAR\n",
+   "reference_value_at_start": 4.509262943793539,
+   "restraint_target": 5.009262943793539,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG__atoms",
+   "type": "XYZ_DIAG",
+   "config": "atoms",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "atom",
+      "atom": 1
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 1\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG__atoms_other_numbers",
+   "type": "XYZ_DIAG",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "atom",
+      "atom": 5
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 5\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG__geo_in_order",
+   "type": "XYZ_DIAG",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG__fix_in_order",
+   "type": "XYZ_DIAG",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 1\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG__geo_reordered",
+   "type": "XYZ_DIAG",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 1\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG__fix_reordered",
+   "type": "XYZ_DIAG",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 1\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG_ABSOLUTE__atoms",
+   "type": "XYZ_DIAG_ABSOLUTE",
+   "config": "atoms",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "atom",
+      "atom": 1
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 1\n        COMPONENT Y\n        ABSOLUTE_POSITION\n        PBC F\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 18.050664021323662,
+   "restraint_target": 18.550664021323662,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG_ABSOLUTE__atoms_other_numbers",
+   "type": "XYZ_DIAG_ABSOLUTE",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "atom",
+      "atom": 5
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 5\n        COMPONENT Y\n        ABSOLUTE_POSITION\n        PBC F\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 14.341131622469147,
+   "restraint_target": 14.841131622469147,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG_ABSOLUTE__geo_in_order",
+   "type": "XYZ_DIAG_ABSOLUTE",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 1\n        COMPONENT Y\n        ABSOLUTE_POSITION\n        PBC F\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 14.994976864447576,
+   "restraint_target": 15.494976864447576,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG_ABSOLUTE__fix_in_order",
+   "type": "XYZ_DIAG_ABSOLUTE",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 1\n        COMPONENT Y\n        ABSOLUTE_POSITION\n        PBC F\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 13.98397338335376,
+   "restraint_target": 14.48397338335376,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG_ABSOLUTE__geo_reordered",
+   "type": "XYZ_DIAG_ABSOLUTE",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 1\n        COMPONENT Y\n        ABSOLUTE_POSITION\n        PBC F\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 14.994976864447576,
+   "restraint_target": 15.494976864447576,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG_ABSOLUTE__fix_reordered",
+   "type": "XYZ_DIAG_ABSOLUTE",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 1\n        COMPONENT Y\n        ABSOLUTE_POSITION\n        PBC F\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 13.98397338335376,
+   "restraint_target": 14.48397338335376,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_OUTERDIAG__atoms",
+   "type": "XYZ_OUTERDIAG",
+   "config": "atoms",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_OUTERDIAG\n        ATOMS 1 2\n        COMPONENT_A X\n        COMPONENT_B Y\n      &END XYZ_OUTERDIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 60
+  },
+  {
+   "name": "XYZ_OUTERDIAG__atoms_other_numbers",
+   "type": "XYZ_OUTERDIAG",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_OUTERDIAG\n        ATOMS 5 9\n        COMPONENT_A X\n        COMPONENT_B Y\n      &END XYZ_OUTERDIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 60
+  },
+  {
+   "name": "XYZ_OUTERDIAG__geo_in_order",
+   "type": "XYZ_OUTERDIAG",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_OUTERDIAG\n        ATOMS 1 2\n        COMPONENT_A X\n        COMPONENT_B Y\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n      &END XYZ_OUTERDIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 60
+  },
+  {
+   "name": "XYZ_OUTERDIAG__fix_in_order",
+   "type": "XYZ_OUTERDIAG",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_OUTERDIAG\n        ATOMS 1 2\n        COMPONENT_A X\n        COMPONENT_B Y\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n      &END XYZ_OUTERDIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 60
+  },
+  {
+   "name": "XYZ_OUTERDIAG__geo_reordered",
+   "type": "XYZ_OUTERDIAG",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_OUTERDIAG\n        ATOMS 2 1\n        COMPONENT_A X\n        COMPONENT_B Y\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END XYZ_OUTERDIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 60
+  },
+  {
+   "name": "XYZ_OUTERDIAG__fix_reordered",
+   "type": "XYZ_OUTERDIAG",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_OUTERDIAG\n        ATOMS 2 1\n        COMPONENT_A X\n        COMPONENT_B Y\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END XYZ_OUTERDIAG\n    &END COLVAR\n",
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 60
+  },
+  {
+   "name": "CONDITIONED_DISTANCE__atoms",
+   "type": "CONDITIONED_DISTANCE",
+   "config": "atoms",
+   "roles": {
+    "ATOMS_DISTANCE": [
+     {
+      "type": "atom",
+      "atom": 1
+     }
+    ],
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 3
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 4
+     },
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 6
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &CONDITIONED_DISTANCE\n        ATOMS_DISTANCE 1\n        ATOMS_FROM 2 3\n        ATOMS_TO 4 5 6\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        LAMBDA 1.5\n      &END CONDITIONED_DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 10.240486801219996,
+   "restraint_target": 10.740486801219996,
+   "md_steps": 6
+  },
+  {
+   "name": "CONDITIONED_DISTANCE__atoms_other_numbers",
+   "type": "CONDITIONED_DISTANCE",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS_DISTANCE": [
+     {
+      "type": "atom",
+      "atom": 5
+     }
+    ],
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 7
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &CONDITIONED_DISTANCE\n        ATOMS_DISTANCE 5\n        ATOMS_FROM 9 2\n        ATOMS_TO 11 7 4\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        LAMBDA 1.5\n      &END CONDITIONED_DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 6.558502303084565,
+   "restraint_target": 7.058502303084565,
+   "md_steps": 6
+  },
+  {
+   "name": "CONDITIONED_DISTANCE__geo_in_order",
+   "type": "CONDITIONED_DISTANCE",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS_DISTANCE": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     }
+    ],
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &CONDITIONED_DISTANCE\n        ATOMS_DISTANCE 1\n        ATOMS_FROM 2 3\n        ATOMS_TO 4 5 6\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        LAMBDA 1.5\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n      &END CONDITIONED_DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 4.466016746260013,
+   "restraint_target": 4.966016746260013,
+   "md_steps": 6
+  },
+  {
+   "name": "CONDITIONED_DISTANCE__fix_in_order",
+   "type": "CONDITIONED_DISTANCE",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS_DISTANCE": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ],
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &CONDITIONED_DISTANCE\n        ATOMS_DISTANCE 1\n        ATOMS_FROM 2 3\n        ATOMS_TO 4 5 6\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        LAMBDA 1.5\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n      &END CONDITIONED_DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 3.667796850977864,
+   "restraint_target": 4.167796850977863,
+   "md_steps": 6
+  },
+  {
+   "name": "CONDITIONED_DISTANCE__geo_reordered",
+   "type": "CONDITIONED_DISTANCE",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS_DISTANCE": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     }
+    ],
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &CONDITIONED_DISTANCE\n        ATOMS_DISTANCE 6\n        ATOMS_FROM 5 4\n        ATOMS_TO 3 2 1\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        LAMBDA 1.5\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END CONDITIONED_DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 4.466016746260013,
+   "restraint_target": 4.966016746260013,
+   "md_steps": 6
+  },
+  {
+   "name": "CONDITIONED_DISTANCE__fix_reordered",
+   "type": "CONDITIONED_DISTANCE",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS_DISTANCE": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ],
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &CONDITIONED_DISTANCE\n        ATOMS_DISTANCE 6\n        ATOMS_FROM 5 4\n        ATOMS_TO 3 2 1\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        LAMBDA 1.5\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END CONDITIONED_DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 3.667796850977864,
+   "restraint_target": 4.167796850977863,
+   "md_steps": 6
+  },
+  {
+   "name": "RING_PUCKERING__atoms",
+   "type": "RING_PUCKERING",
+   "config": "atoms",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 3
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     },
+     {
+      "type": "atom",
+      "atom": 5
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &RING_PUCKERING\n        ATOMS 1 2 3 4 5\n        COORDINATE 0\n      &END RING_PUCKERING\n    &END COLVAR\n",
+   "reference_value_at_start": 8.578923181872183,
+   "restraint_target": 9.078923181872183,
+   "md_steps": 6
+  },
+  {
+   "name": "RING_PUCKERING__atoms_other_numbers",
+   "type": "RING_PUCKERING",
+   "config": "atoms_other_numbers",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 7
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &RING_PUCKERING\n        ATOMS 5 9 2 11 7\n        COORDINATE 0\n      &END RING_PUCKERING\n    &END COLVAR\n",
+   "reference_value_at_start": 5.017258014372,
+   "restraint_target": 5.517258014372,
+   "md_steps": 6
+  },
+  {
+   "name": "RING_PUCKERING__geo_in_order",
+   "type": "RING_PUCKERING",
+   "config": "geo_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &RING_PUCKERING\n        ATOMS 1 2 3 4 5\n        COORDINATE 0\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n      &END RING_PUCKERING\n    &END COLVAR\n",
+   "reference_value_at_start": 0.5964300333829167,
+   "restraint_target": 1.0964300333829167,
+   "md_steps": 6
+  },
+  {
+   "name": "RING_PUCKERING__fix_in_order",
+   "type": "RING_PUCKERING",
+   "config": "fix_in_order",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &RING_PUCKERING\n        ATOMS 1 2 3 4 5\n        COORDINATE 0\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n      &END RING_PUCKERING\n    &END COLVAR\n",
+   "reference_value_at_start": 4.640551229232796,
+   "restraint_target": 5.140551229232796,
+   "md_steps": 6
+  },
+  {
+   "name": "RING_PUCKERING__geo_reordered",
+   "type": "RING_PUCKERING",
+   "config": "geo_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &RING_PUCKERING\n        ATOMS 5 4 3 2 1\n        COORDINATE 0\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END RING_PUCKERING\n    &END COLVAR\n",
+   "reference_value_at_start": 0.5964300333829167,
+   "restraint_target": 1.0964300333829167,
+   "md_steps": 6
+  },
+  {
+   "name": "RING_PUCKERING__fix_reordered",
+   "type": "RING_PUCKERING",
+   "config": "fix_reordered",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       4,
+       10
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       5
+      ],
+      "weights": null
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &RING_PUCKERING\n        ATOMS 5 4 3 2 1\n        COORDINATE 0\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 5\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 4 10\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END RING_PUCKERING\n    &END COLVAR\n",
+   "reference_value_at_start": 4.640551229232796,
+   "restraint_target": 5.140551229232796,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION__fix_point_and_kinds_to",
+   "type": "COORDINATION",
+   "config": "fix_point_and_kinds_to",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 7
+     },
+     {
+      "type": "atom",
+      "atom": 8
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 10
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 12
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 1\n        KINDS_TO Ne\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 3.1793379664595216,
+   "restraint_target": 3.6793379664595216,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION__kinds_from_and_geo_points_to",
+   "type": "COORDINATION",
+   "config": "kinds_from_and_geo_points_to",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 3
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     },
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 6
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       6,
+       11,
+       12
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        KINDS_FROM Ar\n        ATOMS_TO 1 2\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 6 11 12\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 1.115023067168919,
+   "restraint_target": 1.615023067168919,
+   "md_steps": 6
+  },
+  {
+   "name": "POPULATION__fix_point_and_kinds_to",
+   "type": "POPULATION",
+   "config": "fix_point_and_kinds_to",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 7
+     },
+     {
+      "type": "atom",
+      "atom": 8
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 10
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 12
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &POPULATION\n        ATOMS_FROM 1\n        KINDS_TO Ne\n        R0 7.5\n        NN 6\n        ND 12\n        N0 2\n        SIGMA 0.8\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END POPULATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.18629290270811133,
+   "restraint_target": 0.6862929027081113,
+   "md_steps": 6
+  },
+  {
+   "name": "CONDITIONED_DISTANCE__fix_point_and_kinds",
+   "type": "CONDITIONED_DISTANCE",
+   "config": "fix_point_and_kinds",
+   "roles": {
+    "ATOMS_DISTANCE": [
+     {
+      "type": "fix",
+      "xyz": [
+       6.2,
+       7.4,
+       5.9
+      ]
+     }
+    ],
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 1
+     },
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 3
+     },
+     {
+      "type": "atom",
+      "atom": 4
+     },
+     {
+      "type": "atom",
+      "atom": 5
+     },
+     {
+      "type": "atom",
+      "atom": 6
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 7
+     },
+     {
+      "type": "atom",
+      "atom": 8
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 10
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 12
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &CONDITIONED_DISTANCE\n        ATOMS_DISTANCE 1\n        KINDS_FROM Ar\n        KINDS_TO Ne\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        LAMBDA 1.5\n        &POINT\n          TYPE FIX_POINT\n          XYZ [angstrom] 6.200000 7.400000 5.900000\n        &END POINT\n      &END CONDITIONED_DISTANCE\n    &END COLVAR\n",
+   "reference_value_at_start": 4.5245471472548715,
+   "restraint_target": 5.0245471472548715,
+   "md_steps": 6
+  },
+  {
+   "name": "GYRATION_RADIUS__unused_point_and_kinds",
+   "type": "GYRATION_RADIUS",
+   "config": "unused_point_and_kinds",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "atom",
+      "atom": 7
+     },
+     {
+      "type": "atom",
+      "atom": 8
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 10
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 12
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &GYRATION_RADIUS\n        KINDS Ne\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n      &END GYRATION_RADIUS\n    &END COLVAR\n",
+   "reference_value_at_start": 7.053776626775612,
+   "restraint_target": 7.553776626775612,
+   "md_steps": 6
+  },
+  {
+   "name": "DISTANCE_FUNCTION__geo_point_used_twice",
+   "type": "DISTANCE_FUNCTION",
+   "config": "geo_point_used_twice",
+   "roles": {
+    "ATOMS": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &DISTANCE_FUNCTION\n        ATOMS 1 2 2 3\n        COEFFICIENT -1.0\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n      &END DISTANCE_FUNCTION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.037480983576005045,
+   "restraint_target": 0.537480983576005,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION_CHAIN__atoms_and_kinds_to_b",
+   "type": "COORDINATION_CHAIN",
+   "config": "atoms_and_kinds_to_b",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "atom",
+      "atom": 1
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "atom",
+      "atom": 2
+     },
+     {
+      "type": "atom",
+      "atom": 3
+     }
+    ],
+    "ATOMS_TO_B": [
+     {
+      "type": "atom",
+      "atom": 7
+     },
+     {
+      "type": "atom",
+      "atom": 8
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 10
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 12
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 1\n        ATOMS_TO 2 3\n        KINDS_TO_B Ne\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        R0_B [angstrom] 4.0\n        NN_B 6\n        ND_B 12\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 0.4611617317026989,
+   "restraint_target": 0.9611617317026989,
+   "md_steps": 6
+  },
+  {
+   "name": "COORDINATION_CHAIN__geo_points_and_kinds_to_b",
+   "type": "COORDINATION_CHAIN",
+   "config": "geo_points_and_kinds_to_b",
+   "roles": {
+    "ATOMS_FROM": [
+     {
+      "type": "geo",
+      "atoms": [
+       1,
+       7
+      ],
+      "weights": [
+       0.7,
+       0.3
+      ]
+     }
+    ],
+    "ATOMS_TO": [
+     {
+      "type": "geo",
+      "atoms": [
+       2
+      ],
+      "weights": null
+     },
+     {
+      "type": "geo",
+      "atoms": [
+       3,
+       8,
+       9
+      ],
+      "weights": [
+       0.5,
+       0.3,
+       0.2
+      ]
+     }
+    ],
+    "ATOMS_TO_B": [
+     {
+      "type": "atom",
+      "atom": 7
+     },
+     {
+      "type": "atom",
+      "atom": 8
+     },
+     {
+      "type": "atom",
+      "atom": 9
+     },
+     {
+      "type": "atom",
+      "atom": 10
+     },
+     {
+      "type": "atom",
+      "atom": 11
+     },
+     {
+      "type": "atom",
+      "atom": 12
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &COORDINATION\n        ATOMS_FROM 1\n        ATOMS_TO 2 3\n        KINDS_TO_B Ne\n        R0 [angstrom] 4.0\n        NN 6\n        ND 12\n        R0_B [angstrom] 4.0\n        NN_B 6\n        ND_B 12\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 1 7\n          WEIGHTS 0.7 0.3\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 2\n        &END POINT\n        &POINT\n          TYPE GEO_CENTER\n          ATOMS 3 8 9\n          WEIGHTS 0.5 0.3 0.2\n        &END POINT\n      &END COORDINATION\n    &END COLVAR\n",
+   "reference_value_at_start": 3.0368726417520366,
+   "restraint_target": 3.5368726417520366,
+   "md_steps": 6
+  },
+  {
+   "name": "XYZ_DIAG__atoms_restraint_on_every_molecule",
+   "type": "XYZ_DIAG",
+   "config": "atoms_restraint_on_every_molecule",
+   "roles": {
+    "ATOM": [
+     {
+      "type": "atom",
+      "atom": 1
+     }
+    ]
+   },
+   "colvar": "    &COLVAR\n      &XYZ_DIAG\n        ATOM 1\n      &END XYZ_DIAG\n    &END COLVAR\n",
+   "restrained_molecules": 6,
+   "reference_value_at_start": 0.0,
+   "restraint_target": 0.5,
+   "md_steps": 6
+  }
+ ]
+}
