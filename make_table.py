@@ -9,7 +9,7 @@ For every test case, CP2K build and number of MPI ranks three numbers are checke
   3. value on the metadynamics route: largest difference between the value CP2K prints at the MD frames
      and the value computed here by hand from the coordinates CP2K prints for these frames.
 A case is right when both runs end normally and all three numbers are below their tolerance.
-Usage: python3 make_table.py   (reads the archives outputs_<build>.tar.gz listed in BUILDS)
+Usage: python3 make_table.py   (reads the archives outputs_<build>.tar.xz listed in BUILDS)
 """
 import json
 import os
@@ -119,11 +119,20 @@ def cell(result):
 BUILDS = {
     "outputs_current_master": "the current CP2K master",
     "outputs_part_A": "part A",
+    "outputs_part_B": "part B",
+    "outputs_part_C": "part C",
+    "outputs_part_D": "part D",
     "outputs_part_E": "part E",
     "outputs_parts_A_and_E": "parts A and E",
+    "outputs_parts_A_to_E": "parts A to E",
+    "outputs_part_D_only_N0_and_SIGMA_copied": "part D without the change of the derivative",
 }
 MASTER = "outputs_current_master"
-PART_OF_BUILD = {"outputs_part_A": "A", "outputs_part_E": "E", "outputs_parts_A_and_E": "A and E together"}
+# Builds that are the current CP2K master plus one pull request or plus several; the first build of this list
+# with which a test case is right names its part.
+PART_OF_BUILD = {"outputs_part_A": "A", "outputs_part_B": "B", "outputs_part_C": "C", "outputs_part_D": "D",
+                 "outputs_part_E": "E", "outputs_parts_A_and_E": "A and E together",
+                 "outputs_parts_A_to_E": "only parts A to E together"}
 
 
 def part_that_makes_the_case_right(right_with):
@@ -146,7 +155,7 @@ def main():
     results = {}
     with tempfile.TemporaryDirectory() as unpacked:
         for build in BUILDS:
-            with tarfile.open(os.path.join(HERE, build + ".tar.gz")) as archive:
+            with tarfile.open(os.path.join(HERE, build + ".tar.xz")) as archive:
                 archive.extractall(unpacked)
             results[build] = {case["name"]: {ranks: check_case(os.path.join(unpacked, build, case["name"], f"np{ranks}"),
                                                                 case, n_atoms) for ranks in (1, 2)}
@@ -156,10 +165,13 @@ def main():
     part = {name: part_that_makes_the_case_right(right[name]) for name in right}
 
     lines = ["# Collective variables: table of all test cases", "",
-             "A test case counts as right only if it is right with 1 and with 2 MPI ranks. Parts A and E are two "
-             "separate pull requests: \"part A\" and \"part E\" are the current CP2K master plus one of them, "
-             "\"parts A and E\" is the current CP2K master plus both. The column \"part\" names the pull request "
-             "that makes the test case right.", "",
+             "A test case counts as right only if it is right with 1 and with 2 MPI ranks. Parts A to E are five "
+             "separate pull requests: \"part A\" is the current CP2K master plus part A, \"parts A and E\" the "
+             "current CP2K master plus both, \"parts A to E\" the current CP2K master plus all five. \"Part D "
+             "without the change of the derivative\" is not a pull request: it shows the forces of POPULATION once "
+             "the restraint no longer gives NaN. The column \"part\" names the pull request that makes the test "
+             "case right (\"only parts A to E together\": right with all five, with no single part and not with "
+             "parts A and E alone).", "",
              "## Summary", ""]
     n_summary = len(lines)
     for build, title in BUILDS.items():
@@ -167,9 +179,10 @@ def main():
         worse = [name for name in right if right[name][MASTER] and not right[name][build]]
         lines.append(f"- {title}: right in {n_right} of {n_all} test cases; right with the current CP2K master "
                      f"and wrong with this build: {', '.join(worse) if worse else 'none'}.")
-    for name in ["A", "E", "A and E together", "not fixed"]:
+    for name in list(PART_OF_BUILD.values()) + ["not fixed"]:
         n_cases = sum(1 for value in part.values() if value == name)
-        label = "wrong with all four builds" if name == "not fixed" else f"made right by part \"{name}\""
+        label = ("wrong with all builds" if name == "not fixed"
+                 else f"made right by {'part ' if len(name) == 1 else ''}\"{name}\"")
         lines.append(f"- {label}: {n_cases} test case{'s' if n_cases != 1 else ''}"
                      + (f" (and {len(not_run)} not run)" if name == "not fixed" else "") + ".")
     summary = lines[n_summary:]
@@ -189,7 +202,7 @@ def main():
               "variable and the hand-computed value over the MD frames in atomic units (tolerance "
               f"{TOLERANCE_VALUE:.1e}) | how the runs ended.", ""]
     for build, title in BUILDS.items():
-        lines += [f"### {title} (`{build}.tar.gz`)", "",
+        lines += [f"### {title} (`{build}.tar.xz`)", "",
                   "| test case | part | MPI ranks | verdict | restraint energy | force difference | value difference | runs |",
                   "|---|---|---|---|---|---|---|---|"]
         for case in data["cases"]:

@@ -54,18 +54,36 @@ five decimals).
 
 ## Result
 
-The errors are fixed in separate pull requests. Two of them are tested here: part A (crash of issue 4125 and
-wrong forces with `&POINT` sections) and part E (`KINDS_TO_B` as the only `KINDS_*` keyword). Each build is the
-current CP2K master (commit a959cb8435) plus the named part.
+The errors are fixed in separate pull requests, called parts here:
+
+| part | what it fixes |
+|---|---|
+| A | crash of issue 4125 (`KINDS_*` with `&POINT`), wrong forces when the `&POINT` sections are listed in another order than they are used, `BOND_ROTATION` with other atoms than 1 to 4 |
+| B | start positions of `XYZ_DIAG` and `XYZ_OUTERDIAG` (restraints on points and on every molecule of a kind; `XYZ_OUTERDIAG` zero in metadynamics) |
+| C | forces of `ANGLE_PLANE_PLANE` on the atoms of the second plane |
+| D | `POPULATION`: NaN in a restraint, forces without the normalisation factor of the Gaussian |
+| E | `KINDS_TO_B` as the only `KINDS_*` keyword of `COORDINATION` |
+
+Each build is the current CP2K master (commit a959cb8435) plus the named parts.
 
 | build | right |
 |---|---|
 | the current CP2K master | 43 of 123 |
 | part A | 66 of 123 |
+| part B | 54 of 123 |
+| part C | 47 of 123 |
+| part D | 47 of 123 |
 | part E | 44 of 123 |
 | parts A and E | 68 of 123 |
+| parts A to E | 92 of 123 |
+| part D without the change of the derivative (not a pull request) | 43 of 123 |
 
-No test case that is right with the current CP2K master is wrong with one of the other builds.
+No test case that is right with the current CP2K master is wrong with one of the other builds. The last build
+has only the two lines of part D that copy `N0` and `SIGMA` of `POPULATION` to a restraint: the restraint no longer
+gives NaN, and the analytic forces differ from the finite differences by the factor that the second change of
+part D removes (test case `POPULATION__atoms`, total force on atom 1 in x: -0.01489880 against -0.00743556
+Hartree/bohr). Of the 31 test cases that are not right with parts A to E together, 12 were not run and 19 are
+the restraints on `QPARM`, `CONDITIONED_DISTANCE` and `RING_PUCKERING` of the table below.
 
 What is wrong with the current CP2K master (80 test cases; table of all test cases in `table_all_cases.md`):
 
@@ -77,10 +95,12 @@ What is wrong with the current CP2K master (80 test cases; table of all test cas
 | `KINDS_TO_B` as the only `KINDS_*` keyword with atoms (1 case) | the keyword is ignored without a message: the value is that of a plain coordination number (0.27571 instead of 0.46116) | part E |
 | `KINDS_TO_B` as the only `KINDS_*` keyword with points (1 case) | as the row above (value wrong by 1.8); with part E alone a segmentation fault as in the first row | parts A and E together |
 | `CONDITIONED_DISTANCE` (6 cases, and the special case with `KINDS_*`) and `RING_PUCKERING` (6 cases) | with points the value is wrong by 3 to 8 atomic units: `CONDITIONED_DISTANCE` reads atom positions instead of points, `RING_PUCKERING` never reads its `&POINT` sections. A restraint on these two types stops with "Unknown colvar type" (also without points) | values right with part A in all 13 cases; the restraint is still not available, so the cases stay "not right" |
-| `XYZ_DIAG` with points in a restraint (4 cases) and on every molecule of a kind (1 case), `XYZ_OUTERDIAG` (6 cases) | wrong start positions of the restraint; `XYZ_OUTERDIAG` stays zero in metadynamics | not fixed here |
-| `ANGLE_PLANE_PLANE` (6 cases, also without points) | forces wrong by 0.02 to 0.04 Hartree/bohr | not fixed here |
-| `POPULATION` (6 cases and the special case with `KINDS_*`, also without points) | restraint gives NaN, forces wrong | not fixed here |
-| `QPARM` (6 cases, also without points) | restraint aborts or crashes, forces wrong | not fixed here |
+| `XYZ_DIAG` with points in a restraint (4 cases) and on every molecule of a kind (1 case), `XYZ_OUTERDIAG` (6 cases) | wrong start positions of the restraint (restraint energy 17.5 and 8902.9 Hartree instead of 0.025 and 0.15); `XYZ_OUTERDIAG` stays zero in metadynamics | part B |
+| `ANGLE_PLANE_PLANE` with atoms and with points in order (4 cases) | forces on the atoms of the second plane wrong by 0.02 to 0.04 Hartree/bohr | part C |
+| `ANGLE_PLANE_PLANE` with points in opposite order (2 cases) | as the row above, and the forces are put on the atoms of the wrong point | right with parts A to E together |
+| `POPULATION` with atoms and with points in order (4 cases) | restraint gives NaN; with `N0` and `SIGMA` copied to the restraint (build "part D without the change of the derivative") the forces are wrong by the factor sqrt(2 pi) SIGMA = 2.005 | part D |
+| `POPULATION` with points in opposite order (2 cases) and with `KINDS_TO` and a fixed point (1 case) | as the row above, and the errors of the first two rows | right with parts A to E together |
+| `QPARM` (6 cases, also without points) | restraint aborts or crashes, forces wrong | not fixed in parts A to E |
 | `WC`, `HBP` (12 cases) | not run: they need the Wannier centres of a Quickstep run and have no derivative in CP2K; counted as not right | not run |
 
 The results are the same with 1 and with 2 MPI ranks.
@@ -91,9 +111,10 @@ The results are the same with 1 and with 2 MPI ranks.
   hand-coded formulas of the collective variables.
 - `run_all.sh <cp2k binary> <output folder> <jobs>` runs all cases with 1 and 2 MPI ranks (`run_one_case.sh` runs
   one).
-- `outputs_current_master.tar.gz`, `outputs_part_A.tar.gz`, `outputs_part_E.tar.gz`,
-  `outputs_parts_A_and_E.tar.gz`: outputs of all runs of a build (no restart files); unpack with `tar xzf`.
-- `make_table.py` reads the four archives and writes `table_all_cases.md`.
+- `outputs_current_master.tar.xz`, `outputs_part_A.tar.xz` to `outputs_part_E.tar.xz`, `outputs_parts_A_and_E.tar.xz`,
+  `outputs_parts_A_to_E.tar.xz`, `outputs_part_D_only_N0_and_SIGMA_copied.tar.xz`: outputs of all runs of a build
+  (no restart files); unpack with `tar xJf`.
+- `make_table.py` reads the archives and writes `table_all_cases.md`.
 - `neutral_paths.py <account name> <scratch path>` was run on all files: the account name and the scratch path
   of the cluster, which CP2K prints in the header of every output, are replaced by `user` and `/scratch/...`.
 

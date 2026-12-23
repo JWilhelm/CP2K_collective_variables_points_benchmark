@@ -3,7 +3,7 @@
 
 Usage: python3 neutral_paths.py <account name> <name of the folder below /scratch>
 CP2K prints both in the header and at the end of every output; nothing else is changed. Run it on the unpacked
-output folders, before they are packed into outputs_<build>.tar.gz.
+output folders, before they are packed into outputs_<build>.tar.xz.
 """
 import os
 import re
